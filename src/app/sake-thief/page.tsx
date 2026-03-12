@@ -46,8 +46,8 @@ export default function SakeThiefPage() {
         ← ゲーム選択に戻る
       </Link>
       {phase === "setup" && <SetupPhase onComplete={handleSetupComplete} />}
-      {phase === "reveal" && thief && (
-        <ThiefReveal thiefName={thief.name} onConfirm={() => setPhase("timer")} />
+      {phase === "reveal" && (
+        <ThiefReveal players={players} thiefId={thiefId} onComplete={() => setPhase("timer")} />
       )}
       {phase === "timer" && <TimerPhase onComplete={handleTimerComplete} />}
       {phase === "voting" && (
