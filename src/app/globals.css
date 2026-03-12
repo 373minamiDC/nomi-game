@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-cyan: #00f0ff;
+  --color-neon-magenta: #ff00aa;
+  --color-neon-purple: #b000ff;
+  --color-dark-bg: #0a0a1a;
+  --color-dark-card: #12122a;
+
+  --shadow-neon-cyan: 0 0 10px #00f0ff, 0 0 40px #00f0ff33;
+  --shadow-neon-magenta: 0 0 10px #ff00aa, 0 0 40px #ff00aa33;
+  --shadow-neon-purple: 0 0 10px #b000ff, 0 0 40px #b000ff33;
+
+  --animate-pulse-neon: pulse-neon 2s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.3s ease-out;
+
+  @keyframes pulse-neon {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+body {
+  background-color: #0a0a1a;
+  color: #ffffff;
+  font-family: "Hiragino Kaku Gothic Pro", "Yu Gothic", "Meiryo", sans-serif;
+  min-height: 100dvh;
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 10px #00f0ff, 0 0 40px #00f0ff66;
+  }
+  .text-glow-magenta {
+    text-shadow: 0 0 10px #ff00aa, 0 0 40px #ff00aa66;
+  }
+  .text-glow-purple {
+    text-shadow: 0 0 10px #b000ff, 0 0 40px #b000ff66;
+  }
+}
